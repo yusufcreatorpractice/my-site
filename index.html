@@ -4,1325 +4,1130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Life OS v2.0 — By MD Yusuf</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 16L10 26l22 10 18-8.2V40h4V26L32 16zm-12 16.5v7.5c0 4.4 5.4 8 12 8s12-3.6 12-8v-7.5l-12 5.5-12-5.5z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 44V20l12 8 12-8v24l-12-8-12 8z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
           colors: {
             obsidian: '#070913',
             panel: '#0E1222',
-            panelHover: '#151B32',
-            borderDark: '#1E2642'
-          }
-        }
-      }
+            panelHover: '#141A30',
+            borderDark: '#1E2642',
+          },
+        },
+      },
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    * { box-sizing: border-box; }
-    html, body {
+    body {
       background-color: #070913;
       color: #F8FAFC;
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.02em; }
-    .btn-glossy {
-      position: relative;
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+    /* Tactile glossy buttons */
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
+      box-shadow: 0 10px 28px -6px rgba(99, 102, 241, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .btn-glossy:hover { transform: translateY(-2px); filter: brightness(1.07); }
-    .btn-glossy:active { transform: translateY(1px) scale(0.98); }
-    .btn-danger-glossy {
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 6px 20px -4px rgba(239, 68, 68, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 34px -6px rgba(139, 92, 246, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .btn-danger-glossy:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn-emerald-glossy {
-      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    .btn-primary-glow:active {
+      transform: translateY(0px) scale(0.98);
     }
-    .btn-emerald-glossy:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .nav-item { transition: all 0.18s ease; }
-    .nav-item.active {
-      background: linear-gradient(135deg, #5B5FEF 0%, #7C3AED 100%);
-      color: #FFFFFF;
-      box-shadow: 0 8px 24px -6px rgba(109, 40, 217, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+    .btn-secondary-tactile {
+      background: rgba(20, 26, 48, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px -6px rgba(0, 0, 0, 0.6);
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
+    .btn-secondary-tactile:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 38, 66, 0.95);
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+    .btn-secondary-tactile:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
     .glass-card {
-      background: linear-gradient(180deg, rgba(16, 21, 39, 0.96) 0%, rgba(11, 15, 29, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(16, 21, 40, 0.92) 0%, rgba(11, 15, 29, 0.96) 100%);
       border: 1px solid #1E2642;
-      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
-    .flip-perspective { perspective: 1200px; }
-    .flip-inner { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
-    .flip-inner.is-flipped { transform: rotateY(180deg); }
-    .flip-face { backface-visibility: hidden; }
-    .flip-back { transform: rotateY(180deg); }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #070913; }
-    ::-webkit-scrollbar-thumb { background: #1E2642; border-radius: 999px; }
+
+    .ambient-grid {
+      background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row bg-obsidian text-slate-100 selection:bg-indigo-500 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- Mobile Top Header -->
-  <header class="lg:hidden flex items-center justify-between px-4 py-3.5 bg-panel border-b border-borderDark sticky top-0 z-40">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-      </div>
-      <div>
-        <div class="font-heading font-extrabold text-base leading-tight text-white">Student Life OS <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">v2.0</span></div>
-        <div class="text-[11px] font-semibold text-indigo-400">By MD Yusuf</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <button onclick="openAuthModal()" id="mobile-auth-btn" class="btn-glossy px-3 py-2 rounded-xl bg-indigo-600 text-xs font-bold text-white">Sign In</button>
-      <button onclick="toggleMobileSidebar()" class="p-2.5 rounded-xl bg-panelHover border border-borderDark text-slate-200">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-  </header>
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-indigo-400/30 bg-[#12172c]/95 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-2xl backdrop-blur-md">
+    <span id="toast-message">Ready</span>
+  </div>
 
-  <!-- Sidebar -->
-  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#0A0D1A] border-r border-borderDark flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
-    <div class="space-y-4 overflow-y-auto pr-1">
-      <div class="flex items-center justify-between px-1 pt-1">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-indigo-600/30">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: ATTRACTIVE LANDING PAGE                                      -->
+  <!-- ===================================================================== -->
+  <div id="landing-view" class="flex-1 flex flex-col ambient-grid">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 border-b border-borderDark/80 bg-obsidian/80 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl btn-primary-glow flex items-center justify-center text-white font-display font-extrabold text-base shrink-0">
+            SL
           </div>
-          <div>
-            <div class="font-heading font-extrabold text-lg text-white leading-tight flex items-center gap-1.5">
-              Student Life OS
-              <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-mono">v2.0</span>
-            </div>
-            <div class="text-xs font-semibold text-indigo-400">By MD Yusuf</div>
-          </div>
-        </div>
-        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white">✕</button>
-      </div>
-
-      <!-- Navigation Links -->
-      <nav class="space-y-1.5 pt-2">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>📊</span><span>Dashboard</span>
-        </button>
-        <button onclick="switchTab('blocker')" data-tab="blocker" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span class="flex items-center gap-3"><span>🛡️</span><span>Site Blocker</span></span>
-          <span id="sidebar-blocker-pill" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400">OFF</span>
-        </button>
-        <button onclick="switchTab('timer')" data-tab="timer" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>⏱️</span><span>Focus Timer</span>
-        </button>
-        <button onclick="switchTab('syllabus')" data-tab="syllabus" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>📚</span><span>Syllabus Tracker</span>
-        </button>
-        <button onclick="switchTab('tasks')" data-tab="tasks" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>✅</span><span>Daily Tasks</span>
-        </button>
-        <button onclick="switchTab('flashcards')" data-tab="flashcards" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>🗂️</span><span>Flashcards</span>
-        </button>
-        <button onclick="switchTab('vault')" data-tab="vault" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>🔖</span><span>Doubt Vault</span>
-        </button>
-        <button onclick="switchTab('exams')" data-tab="exams" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-panelHover">
-          <span>🎯</span><span>Exam Countdown</span>
-        </button>
-        <!-- Private Admin Tab (Hidden for Normal Students) -->
-        <button id="admin-nav-btn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-amber-300 hover:bg-panelHover border border-amber-500/20">
-          <span class="flex items-center gap-3"><span>👑</span><span>Admin Analytics</span></span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">OWNER</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Bottom Streak & Account Card -->
-    <div class="space-y-3 pt-3 border-t border-borderDark">
-      <div class="p-3.5 rounded-2xl bg-panel border border-borderDark">
-        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-          <span class="text-slate-300">Study Streak</span>
-          <span id="streak-days-text" class="text-amber-400 font-mono">3 Days 🔥</span>
-        </div>
-        <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-          <div class="h-full w-3/5 bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full"></div>
-        </div>
-        <div class="text-[11px] text-slate-400 mt-1.5">Stay focused, stay consistent.</div>
-      </div>
-
-      <button onclick="openAuthModal()" id="sidebar-account-btn" class="w-full p-3 rounded-2xl bg-panelHover hover:bg-indigo-600/20 border border-borderDark hover:border-indigo-500/40 flex items-center justify-between transition">
-        <div class="flex items-center gap-2.5 text-left overflow-hidden">
-          <div id="user-avatar-badge" class="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-xs font-extrabold text-white shrink-0">G</div>
           <div class="truncate">
-            <div id="user-display-name" class="text-xs font-bold text-white truncate">Guest Student</div>
-            <div id="user-display-email" class="text-[10px] text-slate-400 truncate">Click to Sign In</div>
+            <div class="font-display font-extrabold text-sm sm:text-base text-white flex items-center gap-2 truncate">
+              <span class="truncate">Student Life OS v2.0</span>
+              <span class="hidden md:inline-flex text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                BY MD YUSUF
+              </span>
+            </div>
+            <div class="text-[11px] text-slate-400 hidden sm:block">Focus • Syllabus • Exam Command Center</div>
           </div>
         </div>
-        <span class="text-xs text-indigo-400 font-bold">→</span>
-      </button>
-    </div>
-  </aside>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-300">
+          <a href="#features" class="hover:text-white transition">Features</a>
+          <a href="#workflow" class="hover:text-white transition">How It Works</a>
+          <a href="#preview-modules" class="hover:text-white transition">Modules</a>
+        </nav>
 
-    <!-- Top Desktop Bar -->
-    <div class="hidden lg:flex items-center justify-between">
-      <div>
-        <span class="text-xs font-semibold text-slate-400">Welcome back to your workspace</span>
-        <h2 id="top-greeting" class="text-lg font-extrabold text-white">Student Life OS v2.0</h2>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button onclick="openAuthModal('signin')" class="btn-secondary-tactile px-3.5 py-2 rounded-xl text-xs font-bold text-slate-100">
+            Sign In
+          </button>
+          <button onclick="openAuthModal('signup')" class="btn-primary-glow px-4 py-2 rounded-xl text-xs font-extrabold text-white">
+            Create Workspace
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="live-clock-badge" class="px-3.5 py-2 rounded-xl bg-panel border border-borderDark font-mono text-xs text-slate-300">--:--</span>
-        <button onclick="openAuthModal()" id="desktop-auth-btn" class="btn-glossy px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-xs font-extrabold text-white flex items-center gap-2">
-          <span>✨</span><span id="desktop-auth-label">Sign In / Sync</span>
-        </button>
-        <button onclick="signOutUser()" id="desktop-signout-btn" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-extrabold text-rose-300 transition">
-          Sign Out
-        </button>
-      </div>
-    </div>
+    </header>
 
-    <!-- TAB 1: DASHBOARD -->
-    <section id="tab-dashboard" class="tab-panel space-y-6">
-      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative overflow-hidden">
-        <div class="space-y-3 max-w-xl">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
-            ✨ Focus & Study Workspace • v2.0
-          </span>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-            Simple, Distraction-Free <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">Student Life OS</span>
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-16 lg:pb-20 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Student Life OS v2.0 • Cloud-Ready Study System
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+            Master your syllabus, timer &amp; <span class="bg-gradient-to-r from-indigo-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">exam focus</span> in one OS.
           </h1>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Block distracting websites across your device, run deep focus timers with ambient sounds, and organize your syllabus, flashcards & tasks cleanly.
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Sign in with your Name &amp; Email ID to unlock <strong class="text-white">Student Life OS v2.0</strong>—featuring a Focus Timer with Study Sounds, Site Blocker rules, Syllabus &amp; Revision Tracker, Daily Tasks, Active Recall Flashcards, Doubt Vault, and Exam Countdowns.
           </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button onclick="openAuthModal('signup')" class="btn-primary-glow px-6 py-3.5 rounded-2xl text-sm font-extrabold text-white">
+              Sign In / Create Workspace →
+            </button>
+            <button onclick="launchDemoWorkspace()" class="btn-secondary-tactile px-5 py-3.5 rounded-2xl text-sm font-bold text-slate-100">
+              Explore Live Workspace
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-3 max-w-lg">
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-indigo-300">25 / 50m</div>
+              <div class="text-[11px] text-slate-400 font-medium">Focus Sprints</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-emerald-400">100%</div>
+              <div class="text-[11px] text-slate-400 font-medium">Syllabus Clarity</div>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-amber-300">Zero</div>
+              <div class="text-[11px] text-slate-400 font-medium">Distraction Mode</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Command Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-borderDark pb-4">
+              <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-indigo-300 font-bold">Student Life OS v2.0</div>
+                <div class="font-display text-lg font-extrabold text-white mt-0.5">Personal Study Cockpit</div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                Ready
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-borderDark flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-white">Deep Focus &amp; Ambient Audio</div>
+                  <div class="text-[11px] text-slate-400">Pomodoro sprints + Brown Noise / Rain</div>
+                </div>
+                <span class="font-mono text-xs font-bold text-emerald-400">25:00</span>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-borderDark flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-white">Strict Site Blocker</div>
+                  <div class="text-[11px] text-slate-400">Distraction list + Hosts rule generator</div>
+                </div>
+                <span class="font-mono text-xs font-bold text-rose-400">LOCKED</span>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-obsidian/90 border border-borderDark flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-white">Syllabus, Flashcards &amp; Doubt Vault</div>
+                  <div class="text-[11px] text-slate-400">Chapters, active recall &amp; mistake log</div>
+                </div>
+                <span class="font-mono text-xs font-bold text-indigo-300">SYNCED</span>
+              </div>
+            </div>
+
+            <button onclick="openAuthModal('signin')" class="w-full btn-primary-glow py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold text-white">
+              Sign In With Email ID to Continue
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full">
+      <div class="mb-8">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">Core Capabilities</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Built for serious student focus</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-emerald-400">01 • FOCUS ENGINE</div>
+          <h3 class="font-display font-bold text-base text-white">Pomodoro &amp; Study Sounds</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Run 25/50-minute focus sessions with built-in synthesized rain, brown noise, and gentle completion chimes.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-rose-400">02 • DISTRACTION GUARD</div>
+          <h3 class="font-display font-bold text-base text-white">Site Blocker &amp; Hosts</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Manage distracting domains during study hours and copy clean `127.0.0.1` hosts rules in one click.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-indigo-400">03 • SYLLABUS &amp; TASKS</div>
+          <h3 class="font-display font-bold text-base text-white">Chapters &amp; Daily Checklist</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Track subject progress, mark revision needs, and check off high-priority daily study tasks.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-amber-300">04 • MEMORY &amp; EXAMS</div>
+          <h3 class="font-display font-bold text-base text-white">Flashcards, Doubts &amp; Exams</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Flip active recall cards, save mistake notes in Doubt Vault, and watch live exam countdowns.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow & Modules Section -->
+    <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 pb-16 w-full">
+      <div id="preview-modules" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-mono font-bold text-indigo-300">STEP-BY-STEP WORKFLOW</div>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">1. Sign In → 2. Plan &amp; Focus → 3. Sign Out Anytime</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Your workspace stays clean, fast, and accessible with a single click.</p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <button onclick="switchTab('blocker')" class="btn-danger-glossy px-5 py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-600 text-white font-extrabold text-sm flex items-center gap-2">
-            <span>🛡️</span><span>Site Blocker</span>
+          <button onclick="openAuthModal('signup')" class="btn-primary-glow px-5 py-3 rounded-xl text-xs font-extrabold text-white">
+            Create Account
           </button>
-          <button onclick="switchTab('timer')" class="btn-glossy px-5 py-3.5 rounded-2xl bg-white text-slate-950 font-extrabold text-sm flex items-center gap-2">
-            <span>▶</span><span>Focus Timer</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 4 Metric Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 text-lg">🛡️</div>
-          <div>
-            <div class="text-xs font-semibold text-slate-400">Focus Shield</div>
-            <div id="dash-shield-status" class="text-lg font-extrabold text-white">Unlocked</div>
-          </div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg">⏱️</div>
-          <div>
-            <div class="text-xs font-semibold text-slate-400">Study Today</div>
-            <div id="dash-study-mins" class="text-lg font-extrabold text-white">45 mins</div>
-          </div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg">🏅</div>
-          <div>
-            <div class="text-xs font-semibold text-slate-400">Syllabus</div>
-            <div id="dash-syllabus-pct" class="text-lg font-extrabold text-white">43%</div>
-          </div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
-          <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-lg">☑️</div>
-          <div>
-            <div class="text-xs font-semibold text-slate-400">Tasks Done</div>
-            <div id="dash-tasks-done" class="text-lg font-extrabold text-white">1 / 3</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Study Tools -->
-      <div class="glass-card rounded-2xl p-5 space-y-3">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Quick Study Tools</div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button onclick="switchTab('syllabus')" class="p-3.5 rounded-xl bg-obsidian hover:bg-panelHover border border-borderDark flex items-center gap-2.5 text-sm font-bold text-white transition">
-            <span>📚</span><span>Syllabus</span>
-          </button>
-          <button onclick="switchTab('flashcards')" class="p-3.5 rounded-xl bg-obsidian hover:bg-panelHover border border-borderDark flex items-center gap-2.5 text-sm font-bold text-white transition">
-            <span>🗂️</span><span>Flashcards</span>
-          </button>
-          <button onclick="switchTab('vault')" class="p-3.5 rounded-xl bg-obsidian hover:bg-panelHover border border-borderDark flex items-center gap-2.5 text-sm font-bold text-white transition">
-            <span>🔖</span><span>Doubt Vault</span>
-          </button>
-          <button onclick="switchTab('tasks')" class="p-3.5 rounded-xl bg-obsidian hover:bg-panelHover border border-borderDark flex items-center gap-2.5 text-sm font-bold text-white transition">
-            <span>✅</span><span>Daily Tasks</span>
+          <button onclick="launchDemoWorkspace()" class="btn-secondary-tactile px-5 py-3 rounded-xl text-xs font-bold text-white">
+            Open Workspace
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: STRICT SITE BLOCKER (DEVICE-WIDE + BROWSER) -->
-    <section id="tab-blocker" class="tab-panel hidden space-y-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
-          <span class="text-rose-500">🛡️</span> Strict Focus & System-Wide Blocker
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Lock distracting websites in your browser AND block them across your entire Windows PC or Mobile phone.</p>
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-borderDark py-5 px-4 sm:px-6 text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span class="font-display font-bold text-slate-200">Student Life OS v2.0 — By MD Yusuf</span>
+        <span>Distraction-Free Student Productivity System</span>
       </div>
+    </footer>
+  </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Lock Timer Card -->
-        <div class="glass-card rounded-3xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30">FOCUS LOCK MODE</span>
-            <span id="blocker-lock-badge" class="text-xs font-mono font-bold text-slate-400">UNLOCKED</span>
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: FULL WORKSPACE (SHOWN AFTER SIGN IN / LAUNCH)                -->
+  <!-- ===================================================================== -->
+  <div id="workspace-view" class="hidden flex-1 flex flex-col min-h-screen bg-obsidian">
+    <!-- Workspace Top Bar -->
+    <header class="sticky top-0 z-30 border-b border-borderDark bg-[#0b0f1d]/95 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden btn-secondary-tactile w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold">
+            ☰
+          </button>
+          <div class="w-9 h-9 rounded-xl btn-primary-glow flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+            SL
           </div>
-
-          <div class="p-6 rounded-2xl bg-obsidian border border-borderDark text-center space-y-1">
-            <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Remaining Lock Time</div>
-            <div id="blocker-countdown" class="text-4xl sm:text-5xl font-mono font-extrabold text-white">00:30:00</div>
-            <div class="text-xs text-slate-500">Select duration below to start</div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="text-xs font-bold uppercase text-slate-400">Choose Focus Duration</div>
-            <div class="grid grid-cols-4 gap-2">
-              <button onclick="selectLockMinutes(30)" class="lock-dur-btn py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">30m</button>
-              <button onclick="selectLockMinutes(60)" class="lock-dur-btn py-2.5 rounded-xl bg-obsidian border border-borderDark text-slate-300 font-bold text-xs">1 Hr</button>
-              <button onclick="selectLockMinutes(120)" class="lock-dur-btn py-2.5 rounded-xl bg-obsidian border border-borderDark text-slate-300 font-bold text-xs">2 Hrs</button>
-              <button onclick="selectLockMinutes(180)" class="lock-dur-btn py-2.5 rounded-xl bg-obsidian border border-borderDark text-slate-300 font-bold text-xs">3 Hrs</button>
+          <div class="truncate">
+            <div class="font-display font-extrabold text-sm sm:text-base text-white truncate">
+              Student Life OS v2.0
+            </div>
+            <div id="ws-user-badge" class="text-[11px] text-indigo-300 font-mono truncate">
+              Student Session
             </div>
           </div>
+        </div>
 
-          <button onclick="startStrictLock()" id="start-lock-btn" class="btn-danger-glossy w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">
-            <span>🔒</span><span>Start Strict Focus Lock</span>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button onclick="openAuthModal('signin')" class="btn-secondary-tactile px-3 py-2 rounded-xl text-xs font-bold text-slate-200">
+            Account
+          </button>
+          <button onclick="signOutUser()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-rose-200 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Body -->
+    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col lg:flex-row gap-6 p-4 sm:p-6">
+      <!-- Sidebar Navigation -->
+      <aside id="ws-sidebar" class="w-full lg:w-64 shrink-0 space-y-2">
+        <div class="glass-card rounded-2xl p-3 space-y-1">
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between bg-indigo-600 text-white">
+            <span>Dashboard</span>
+            <span class="font-mono text-[10px] opacity-80">HOME</span>
+          </button>
+          <button data-tab="focus" onclick="switchTab('focus')" class="ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between text-slate-300 hover:bg-white/5">
+            <span>Focus Timer &amp; Sounds</span>
+            <span id="sidebar-timer-badge" class="font-mono text-[10px] text-emerald-400">25:00</span>
+          </button>
+          <button data-tab="blocker" onclick="switchTab('blocker')" class="ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between text-slate-300 hover:bg-white/5">
+            <span>Site Blocker</span>
+            <span id="sidebar-blocked-count" class="font-mono text-[10px] text-rose-400">3</span>
+          </button>
+          <button data-tab="syllabus" onclick="switchTab('syllabus')" class="ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between text-slate-300 hover:bg-white/5">
+            <span>Syllabus Tracker</span>
+            <span id="sidebar-syllabus-pct" class="font-mono text-[10px] text-indigo-300">0%</span>
+          </button>
+          <button data-tab="tasks" onclick="switchTab('tasks')" class="ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between text-slate-300 hover:bg-white/5">
+            <span>Daily Tasks</span>
+            <span id="sidebar-tasks-count" class="font-mono text-[10px] text-amber-300">0</span>
+          </button>
+          <button data-tab="flashcards" onclick="switchTab('flashcards')" class="ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between text-slate-300 hover:bg-white/5">
+            <span>Flashcards &amp; Doubts</span>
+            <span class="font-mono text-[10px] text-purple-300">STUDY</span>
           </button>
         </div>
 
-        <!-- Blocked Sites + Whole Computer / Mobile Blocker -->
-        <div class="glass-card rounded-3xl p-6 space-y-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white text-base">Blocked Websites List</h3>
-            <span class="text-xs font-bold text-emerald-400">Editable</span>
+        <!-- Exam Countdown Card -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="text-[11px] font-mono uppercase font-bold text-amber-300">Target Exam Countdown</div>
+          <input id="exam-title-input" type="text" placeholder="Exam name (e.g. Finals)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-white focus:outline-none focus:border-indigo-500" />
+          <input id="exam-date-input" type="date" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-slate-200 focus:outline-none focus:border-indigo-500" />
+          <button onclick="saveExamTarget()" class="w-full btn-secondary-tactile py-2 rounded-xl text-xs font-bold text-white">
+            Update Countdown
+          </button>
+          <div id="exam-countdown-display" class="pt-1 text-center font-mono text-sm font-extrabold text-indigo-300">
+            Set a target exam date
           </div>
+        </div>
+      </aside>
 
-          <div class="flex gap-2">
-            <input id="new-block-domain" type="text" placeholder="e.g., youtube.com, instagram.com" class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white focus:outline-none focus:border-indigo-500" />
-            <button onclick="addBlockedDomain()" class="btn-danger-glossy px-4 py-3 rounded-xl bg-rose-600 text-white font-bold text-xs">+ Block</button>
-          </div>
+      <!-- Main Tab Panels -->
+      <main class="flex-1 min-w-0 space-y-6">
 
-          <div id="blocked-sites-grid" class="grid grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1"></div>
-
-          <!-- Whole PC & Mobile System Blocker Box -->
-          <div class="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/30 space-y-3">
-            <div class="text-xs font-extrabold text-indigo-300">💻 Poore Computer & Mobile Par Block Kaise Karein?</div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Browser ke bahar poore Windows PC par YouTube/Instagram ko 100% block karne ke liye neeche se 1-Click Blocker Script download karke <b>Right-Click → Run as Administrator</b> karein:
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="downloadWindowsBlockerBat()" class="btn-glossy px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
-                ⬇ Download PC Blocker (.bat)
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="ws-tab space-y-6">
+          <div class="glass-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono text-indigo-300 font-bold uppercase">Student Life OS v2.0 Workspace</div>
+              <h2 id="dash-greeting" class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Welcome back, Student</h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Stay consistent, protect your focus hours, and track every chapter.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="switchTab('focus')" class="btn-primary-glow px-4 py-2.5 rounded-xl text-xs font-extrabold text-white">
+                Start Focus Session
               </button>
-              <button onclick="downloadWindowsUnblockerBat()" class="px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-slate-300 text-xs font-bold hover:text-white">
-                🔓 Download Unblocker (.bat)
+              <button onclick="signOutUser()" class="btn-secondary-tactile px-4 py-2.5 rounded-xl text-xs font-bold text-rose-300">
+                Sign Out
               </button>
             </div>
-            <div class="text-[11px] text-slate-400 pt-1 border-t border-indigo-500/20">
-              <b>📱 Mobile (Android / iPhone):</b> Phone Settings → <b>Private DNS</b> mein <code class="text-emerald-300 font-mono">family.adguard-dns.com</code> dalein.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5">
+              <div class="text-xs text-slate-400 font-semibold">Focus Minutes Logged</div>
+              <div id="kpi-focus-mins" class="font-mono text-3xl font-extrabold text-emerald-400 mt-2">0m</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <div class="text-xs text-slate-400 font-semibold">Syllabus Completed</div>
+              <div id="kpi-syllabus-pct" class="font-mono text-3xl font-extrabold text-indigo-300 mt-2">0%</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <div class="text-xs text-slate-400 font-semibold">Pending Tasks</div>
+              <div id="kpi-pending-tasks" class="font-mono text-3xl font-extrabold text-amber-300 mt-2">0</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <div class="text-xs text-slate-400 font-semibold">Blocked Domains</div>
+              <div id="kpi-blocked-sites" class="font-mono text-3xl font-extrabold text-rose-400 mt-2">3</div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- TAB 3: FOCUS TIMER & AMBIENT SOUNDS -->
-    <section id="tab-timer" class="tab-panel hidden space-y-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">⏱️ Focus Timer & Study Sounds</h1>
-        <p class="text-sm text-slate-400 mt-1">Timed study sessions with calming Web Audio background sounds.</p>
-      </div>
+        <!-- TAB 2: FOCUS TIMER & STUDY SOUNDS -->
+        <section id="tab-focus" class="ws-tab hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
+            <div class="inline-flex rounded-2xl bg-obsidian p-1 border border-borderDark">
+              <button onclick="setTimerPreset(25)" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-indigo-600 hover:text-white transition">25m Focus</button>
+              <button onclick="setTimerPreset(50)" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-indigo-600 hover:text-white transition">50m Deep</button>
+              <button onclick="setTimerPreset(5)" class="px-4 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-emerald-600 hover:text-white transition">5m Break</button>
+            </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="glass-card rounded-3xl p-6 flex flex-col items-center justify-center space-y-6">
-          <div class="flex gap-2 bg-obsidian p-1.5 rounded-2xl border border-borderDark">
-            <button onclick="setPomodoroMode(25, this)" class="pomo-mode-btn px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">Study (25m)</button>
-            <button onclick="setPomodoroMode(50, this)" class="pomo-mode-btn px-4 py-2 rounded-xl text-slate-300 font-bold text-xs">Deep (50m)</button>
-            <button onclick="setPomodoroMode(5, this)" class="pomo-mode-btn px-4 py-2 rounded-xl text-slate-300 font-bold text-xs">Break (5m)</button>
+            <div id="timer-clock" class="font-mono text-5xl sm:text-7xl font-extrabold text-white tracking-wider">
+              25:00
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button onclick="startTimer()" class="btn-primary-glow px-6 py-3 rounded-2xl text-xs sm:text-sm font-extrabold text-white">
+                Start
+              </button>
+              <button onclick="pauseTimer()" class="btn-secondary-tactile px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold text-white">
+                Pause
+              </button>
+              <button onclick="resetTimer()" class="btn-secondary-tactile px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold text-slate-300">
+                Reset
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-borderDark flex flex-wrap items-center justify-center gap-3">
+              <span class="text-xs font-bold text-slate-400">Ambient Sound:</span>
+              <button onclick="toggleAmbientSound('rain')" id="sound-rain-btn" class="btn-secondary-tactile px-4 py-2 rounded-xl text-xs font-bold text-indigo-200">
+                Soft Rain
+              </button>
+              <button onclick="toggleAmbientSound('brown')" id="sound-brown-btn" class="btn-secondary-tactile px-4 py-2 rounded-xl text-xs font-bold text-purple-200">
+                Brown Noise
+              </button>
+              <button onclick="stopAmbientSound()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">
+                Mute
+              </button>
+            </div>
           </div>
+        </section>
 
-          <div class="w-56 h-56 rounded-full border-[10px] border-emerald-500/80 flex flex-col items-center justify-center bg-obsidian shadow-2xl shadow-emerald-500/10">
-            <span class="text-[11px] font-bold tracking-widest uppercase text-emerald-400">Focus Session</span>
-            <span id="pomo-display" class="text-4xl font-mono font-extrabold text-white mt-1">25:00</span>
-            <span id="pomo-completed-label" class="text-xs text-slate-400 mt-1">Completed today: 2</span>
-          </div>
+        <!-- TAB 3: SITE BLOCKER -->
+        <section id="tab-blocker" class="ws-tab hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 space-y-5">
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-white">Strict Site Blocker &amp; Hosts Generator</h3>
+              <p class="text-xs text-slate-400 mt-1">Add distracting websites and copy `127.0.0.1` entries for your system hosts file.</p>
+            </div>
 
-          <div class="flex items-center gap-3">
-            <button onclick="togglePomodoro()" id="pomo-start-btn" class="btn-emerald-glossy px-6 py-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold text-sm flex items-center gap-2">
-              <span>▶</span><span>Start Timer</span>
-            </button>
-            <button onclick="resetPomodoro()" class="p-3.5 rounded-2xl bg-obsidian border border-borderDark text-slate-300 hover:text-white font-bold">↻</button>
-          </div>
-        </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="blocked-domain-input" type="text" placeholder="e.g. youtube.com or instagram.com" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
+              <button onclick="addBlockedDomain()" class="btn-primary-glow px-5 py-2.5 rounded-xl text-xs font-extrabold text-white shrink-0">
+                Add Domain
+              </button>
+            </div>
 
-        <div class="glass-card rounded-3xl p-6 space-y-4">
-          <h3 class="text-base font-extrabold text-white">🎧 Background Focus Audio</h3>
-          <p class="text-xs text-slate-400">Play soothing noise to block room distractions while studying.</p>
+            <div id="blocked-domains-list" class="space-y-2"></div>
 
-          <div class="space-y-3">
-            <button onclick="toggleStudySound('brown')" id="sound-btn-brown" class="w-full p-4 rounded-2xl bg-obsidian border border-borderDark flex items-center justify-between hover:border-indigo-500/40 transition">
-              <div class="text-left">
-                <div class="text-sm font-bold text-white">🌊 Deep Brown Noise</div>
-                <div class="text-xs text-slate-400">Warm waterfall rumble</div>
+            <div class="space-y-2 pt-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-emerald-400">HOSTS FILE RULES (127.0.0.1)</span>
+                <button onclick="copyHostsRules()" class="btn-secondary-tactile px-3.5 py-1.5 rounded-xl text-xs font-bold text-white">
+                  Copy Rules
+                </button>
               </div>
-              <span id="sound-status-brown" class="text-xs font-mono font-bold text-slate-500">OFF</span>
-            </button>
-            <button onclick="toggleStudySound('rain')" id="sound-btn-rain" class="w-full p-4 rounded-2xl bg-obsidian border border-borderDark flex items-center justify-between hover:border-indigo-500/40 transition">
-              <div class="text-left">
-                <div class="text-sm font-bold text-white">🌧️ Soft Rain Ambience</div>
-                <div class="text-xs text-slate-400">Balanced soothing rain</div>
-              </div>
-              <span id="sound-status-rain" class="text-xs font-mono font-bold text-slate-500">OFF</span>
-            </button>
-            <button onclick="toggleStudySound('hum')" id="sound-btn-hum" class="w-full p-4 rounded-2xl bg-obsidian border border-borderDark flex items-center justify-between hover:border-indigo-500/40 transition">
-              <div class="text-left">
-                <div class="text-sm font-bold text-white">🧠 40Hz Focus Hum</div>
-                <div class="text-xs text-slate-400">Steady concentration tone</div>
-              </div>
-              <span id="sound-status-hum" class="text-xs font-mono font-bold text-slate-500">OFF</span>
-            </button>
+              <textarea id="hosts-output" rows="5" readonly class="w-full p-3.5 rounded-2xl bg-obsidian border border-borderDark font-mono text-xs text-emerald-300"></textarea>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- TAB 4: SYLLABUS TRACKER -->
-    <section id="tab-syllabus" class="tab-panel hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">📚 Syllabus & Revision Tracker</h1>
-          <p class="text-sm text-slate-400 mt-1">Track chapters across Study, Revision 1, and Final Mock stages.</p>
-        </div>
-      </div>
+        <!-- TAB 4: SYLLABUS TRACKER -->
+        <section id="tab-syllabus" class="ws-tab hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xl font-extrabold text-white">Syllabus &amp; Chapter Tracker</h3>
+                <p class="text-xs text-slate-400">Check off chapters as you finish learning and revision.</p>
+              </div>
+              <span id="syllabus-summary-pill" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                0 / 0 Done
+              </span>
+            </div>
 
-      <div class="glass-card rounded-2xl p-5 space-y-2">
-        <div class="flex items-center justify-between text-xs font-bold">
-          <span class="text-slate-300">Overall Syllabus Completion</span>
-          <span id="overall-syllabus-pct" class="text-amber-400 font-mono text-sm">43%</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-obsidian overflow-hidden">
-          <div id="overall-syllabus-bar" class="h-full bg-gradient-to-r from-amber-400 via-indigo-500 to-emerald-400 rounded-full transition-all" style="width: 43%"></div>
-        </div>
-      </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="syllabus-subject-input" type="text" placeholder="Subject (e.g. Physics)" class="sm:w-44 px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs text-white focus:outline-none focus:border-indigo-500" />
+              <input id="syllabus-chapter-input" type="text" placeholder="Chapter name (e.g. Thermodynamics)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs text-white focus:outline-none focus:border-indigo-500" />
+              <button onclick="addSyllabusItem()" class="btn-primary-glow px-5 py-2.5 rounded-xl text-xs font-extrabold text-white shrink-0">
+                Add Chapter
+              </button>
+            </div>
 
-      <div id="syllabus-subjects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
-    </section>
+            <div id="syllabus-list" class="space-y-2"></div>
+          </div>
+        </section>
 
-    <!-- TAB 5: DAILY TASKS -->
-    <section id="tab-tasks" class="tab-panel hidden space-y-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">✅ Daily Study Tasks</h1>
-        <p class="text-sm text-slate-400 mt-1">Write down your daily study targets and check them off as you finish.</p>
-      </div>
+        <!-- TAB 5: DAILY TASKS -->
+        <section id="tab-tasks" class="ws-tab hidden space-y-6">
+          <div class="glass-card rounded-3xl p-6 space-y-5">
+            <div>
+              <h3 class="font-display text-xl font-extrabold text-white">Daily Study Tasks</h3>
+              <p class="text-xs text-slate-400">Keep your daily target list crisp and actionable.</p>
+            </div>
 
-      <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
-        <input id="new-task-input" type="text" placeholder="e.g., Solve 30 Physics numericals..." class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white focus:outline-none focus:border-indigo-500" />
-        <select id="new-task-subject" class="px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-slate-200">
-          <option value="Physics">Physics</option>
-          <option value="Mathematics">Mathematics</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="General">General</option>
-        </select>
-        <button onclick="addDailyTask()" class="btn-glossy px-6 py-3 rounded-xl bg-indigo-600 text-white font-extrabold text-sm">+ Add Task</button>
-      </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="task-input" type="text" placeholder="Add a study task for today..." class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
+              <button onclick="addTask()" class="btn-primary-glow px-5 py-2.5 rounded-xl text-xs font-extrabold text-white shrink-0">
+                Add Task
+              </button>
+            </div>
 
-      <div id="daily-tasks-list" class="space-y-3"></div>
-    </section>
+            <div id="tasks-list" class="space-y-2"></div>
+          </div>
+        </section>
 
-    <!-- TAB 6: ACTIVE RECALL FLASHCARDS -->
-    <section id="tab-flashcards" class="tab-panel hidden space-y-6">
+        <!-- TAB 6: FLASHCARDS & DOUBT VAULT -->
+        <section id="tab-flashcards" class="ws-tab hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Active Recall Flashcards -->
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <h3 class="font-display text-lg font-extrabold text-white">Active Recall Flashcards</h3>
+              <div class="space-y-2">
+                <input id="fc-front-input" type="text" placeholder="Question / Concept (Front)" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-white" />
+                <input id="fc-back-input" type="text" placeholder="Answer / Key Formula (Back)" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-white" />
+                <button onclick="addFlashcard()" class="w-full btn-primary-glow py-2.5 rounded-xl text-xs font-extrabold text-white">
+                  Save Flashcard
+                </button>
+              </div>
+              <div id="flashcards-list" class="space-y-2.5 pt-2"></div>
+            </div>
+
+            <!-- Doubt & Mistake Vault -->
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <h3 class="font-display text-lg font-extrabold text-white">Doubt &amp; Mistake Vault</h3>
+              <div class="space-y-2">
+                <input id="doubt-title-input" type="text" placeholder="Topic / Mistake Title" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-white" />
+                <textarea id="doubt-notes-input" rows="2" placeholder="Write what went wrong or needs revision..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-white"></textarea>
+                <button onclick="addDoubt()" class="w-full btn-secondary-tactile py-2.5 rounded-xl text-xs font-bold text-white">
+                  Add to Vault
+                </button>
+              </div>
+              <div id="doubts-list" class="space-y-2.5 pt-2"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SIGN IN / CREATE WORKSPACE MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-5">
       <div class="flex items-center justify-between">
         <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">🗂️ Active Recall Flashcards</h1>
-          <p class="text-sm text-slate-400 mt-1">Tap any card to flip between the question and its formula or answer.</p>
+          <h3 id="auth-modal-title" class="font-display text-xl font-extrabold text-white">Student Life OS v2.0</h3>
+          <p class="text-xs text-slate-400">Enter your Name &amp; Email ID to open your workspace</p>
         </div>
-      </div>
-
-      <div class="max-w-2xl mx-auto space-y-4">
-        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-          <span id="flashcard-counter">Card 1 of 3</span>
-          <span id="flashcard-tag" class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300">Physics</span>
-        </div>
-
-        <div onclick="flipFlashcard()" class="flip-perspective cursor-pointer h-64">
-          <div id="flashcard-inner" class="flip-inner relative w-full h-full">
-            <div class="flip-face glass-card rounded-3xl p-8 absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span class="text-[11px] font-extrabold uppercase tracking-widest text-indigo-400 mb-2">Question / Concept</span>
-              <h3 id="flashcard-front" class="text-xl sm:text-2xl font-extrabold text-white">Gauss's Law in Electrostatics</h3>
-              <span class="text-xs text-slate-400 mt-4">↻ Tap to flip</span>
-            </div>
-            <div class="flip-face flip-back glass-card rounded-3xl p-8 absolute inset-0 flex flex-col items-center justify-center text-center border-emerald-500/40">
-              <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400 mb-2">Formula / Key Answer</span>
-              <h3 id="flashcard-back" class="text-lg sm:text-xl font-bold text-emerald-300">∮ E · dA = Q_enclosed / ε₀</h3>
-              <span class="text-xs text-slate-400 mt-4">↻ Tap to flip back</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex gap-3">
-          <button onclick="prevFlashcard()" class="flex-1 py-3.5 rounded-2xl bg-panel border border-borderDark text-sm font-bold text-white hover:bg-panelHover">← Previous</button>
-          <button onclick="nextFlashcard()" class="btn-glossy flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-sm font-extrabold text-white">Next →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 7: DOUBT & MISTAKE VAULT -->
-    <section id="tab-vault" class="tab-panel hidden space-y-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">🔖 Doubt & Mistake Vault</h1>
-        <p class="text-sm text-slate-400 mt-1">Save tricky test questions and key corrections so you never repeat the same mistake.</p>
-      </div>
-
-      <div class="glass-card rounded-3xl p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="doubt-subject" type="text" placeholder="Subject (e.g., Physics)" class="px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
-          <input id="doubt-topic" type="text" placeholder="Topic / Chapter Name" class="px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
-        </div>
-        <textarea id="doubt-question" rows="2" placeholder="Write the question or mistake you made..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white"></textarea>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input id="doubt-fix" type="text" placeholder="Correct solution or key rule to remember..." class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
-          <button onclick="addDoubtNote()" class="btn-emerald-glossy px-6 py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm">💾 Save Note</button>
-        </div>
-      </div>
-
-      <div id="doubt-vault-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- TAB 8: EXAM COUNTDOWN -->
-    <section id="tab-exams" class="tab-panel hidden space-y-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">🎯 Exam Target & Countdown</h1>
-        <p class="text-sm text-slate-400 mt-1">Track exact days remaining for your upcoming exams.</p>
-      </div>
-
-      <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
-        <input id="exam-title-input" type="text" placeholder="Exam Name (e.g., JEE Main Session 1)" class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
-        <input id="exam-date-input" type="date" class="px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
-        <button onclick="addExamTarget()" class="btn-glossy px-6 py-3 rounded-xl bg-indigo-600 text-white font-extrabold text-sm">+ Add Exam</button>
-      </div>
-
-      <div id="exams-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- TAB 9: PRIVATE CREATOR ADMIN ANALYTICS (MD YUSUF ONLY) -->
-    <section id="tab-admin" class="tab-panel hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">PRIVATE CREATOR SERVER</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">👑 Live Visitor & Email Login Analytics</h1>
-          <p class="text-sm text-slate-400">Sirf aapke Creator Account ke liye unlocked hai.</p>
-        </div>
-        <button onclick="refreshAdminAnalytics()" class="btn-glossy px-4 py-2.5 rounded-xl bg-indigo-600 text-xs font-extrabold text-white">↻ Refresh Server Data</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="glass-card rounded-2xl p-5">
-          <div class="text-xs font-bold uppercase text-slate-400">Total Website Visits</div>
-          <div id="admin-total-visits" class="text-3xl font-mono font-extrabold text-white mt-1">0</div>
-        </div>
-        <div class="glass-card rounded-2xl p-5">
-          <div class="text-xs font-bold uppercase text-slate-400">Unique Devices</div>
-          <div id="admin-unique-users" class="text-3xl font-mono font-extrabold text-emerald-400 mt-1">0</div>
-        </div>
-        <div class="glass-card rounded-2xl p-5">
-          <div class="text-xs font-bold uppercase text-slate-400">Logged-In Email IDs</div>
-          <div id="admin-logged-emails-count" class="text-3xl font-mono font-extrabold text-indigo-400 mt-1">0</div>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-3xl p-6 space-y-4">
-        <h3 class="text-base font-extrabold text-white">Recent Visitors & Logged-In Email IDs</h3>
-        <div id="visitor-logs-list" class="space-y-2.5 text-xs"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- SIGN IN / CREATOR ADMIN MODAL -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 relative">
-      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-panelHover border border-borderDark text-slate-300 hover:text-white">✕</button>
-
-      <div class="space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-xl shadow-lg">👤</div>
-        <h2 class="text-2xl font-extrabold text-white">Student Life OS Account</h2>
-        <p class="text-xs text-slate-400">Sign in to sync your study streak, tasks, and progress across devices.</p>
-      </div>
-
-      <!-- Active Account Sign Out Banner (Shown when logged in) -->
-      <div id="active-session-box" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3">
-        <div class="truncate">
-          <div class="text-[11px] font-bold text-emerald-300">Currently Signed In</div>
-          <div id="active-session-email" class="text-xs font-mono font-bold text-white truncate"></div>
-        </div>
-        <button type="button" onclick="signOutUser()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shrink-0">
-          Sign Out
-        </button>
-      </div>
-
-      <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-obsidian border border-borderDark">
-        <button onclick="setAuthMode('signin')" id="auth-tab-signin" class="py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Sign In</button>
-        <button onclick="setAuthMode('signup')" id="auth-tab-signup" class="py-2 rounded-xl text-slate-400 text-xs font-bold">Create Account</button>
+        <button onclick="closeAuthModal()" class="btn-secondary-tactile w-9 h-9 rounded-xl text-slate-300 font-bold">✕</button>
       </div>
 
       <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
-        <div id="auth-name-wrap" class="hidden space-y-1">
-          <label class="text-xs font-bold text-slate-300">Full Name</label>
-          <input id="auth-name" type="text" placeholder="e.g., Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Your Name</label>
+          <input id="auth-name-input" type="text" required placeholder="e.g. MD Yusuf" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
         </div>
-        <div class="space-y-1">
-          <label class="text-xs font-bold text-slate-300">Email Address</label>
-          <input id="auth-email" type="email" required placeholder="student@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Email ID</label>
+          <input id="auth-email-input" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
         </div>
-        <div class="space-y-1">
-          <label class="text-xs font-bold text-slate-300">Password</label>
-          <input id="auth-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-white" />
-        </div>
-
-        <!-- Creator Admin Lock Switch (Owner Only) -->
-        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2.5">
-          <label class="flex items-center justify-between cursor-pointer">
-            <span class="text-xs font-extrabold text-amber-300">👑 Creator Admin Lock (Owner Only)</span>
-            <input id="creator-lock-toggle" type="checkbox" onchange="toggleCreatorPinField()" class="w-4 h-4 accent-amber-500" />
-          </label>
-          <div id="creator-pin-wrap" class="hidden space-y-1">
-            <input id="creator-secret-pin" type="password" placeholder="Enter your private Creator PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-amber-500/30 text-xs text-white" />
-            <p class="text-[10px] text-amber-200/80">First-time setup locks Admin ownership permanently to your email.</p>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-glossy w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-extrabold text-sm">
-          ✨ Continue to Workspace
+        <button type="submit" class="w-full btn-primary-glow py-3 rounded-2xl text-xs sm:text-sm font-extrabold text-white">
+          Continue to Workspace →
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-panel border border-indigo-500/40 text-xs font-bold text-white shadow-2xl"></div>
-
   <script>
-    // ==================== REAL GOOGLE FIREBASE DATABASE BACKEND ====================
+    // =======================================================================
+    // CONFIGURATION & STATE
+    // =======================================================================
     const FIREBASE_DB_URL = 'https://student-life-os-v20-default-rtdb.firebaseio.com';
+    const STORAGE_KEY = 'student_life_os_v2_state_v1';
 
-    let currentUser = JSON.parse(localStorage.getItem('slos_user_v2') || 'null');
-    let authMode = 'signin';
-    let isAdminUnlocked = false;
+    const defaultState = {
+      signedIn: false,
+      user: { name: '', email: '' },
+      focusMinutes: 0,
+      blockedDomains: ['youtube.com', 'instagram.com', 'reddit.com'],
+      syllabus: [
+        { id: 's1', subject: 'Physics', chapter: 'Electrostatics & Gauss Law', done: true },
+        { id: 's2', subject: 'Mathematics', chapter: 'Definite Integration', done: false },
+      ],
+      tasks: [
+        { id: 't1', text: 'Solve 20 practice problems before evening', done: false },
+      ],
+      flashcards: [
+        { id: 'f1', front: 'What is Gauss Law?', back: 'Total electric flux through a closed surface equals Q_enc / ε₀.', flipped: false },
+      ],
+      doubts: [
+        { id: 'd1', title: 'Sign convention in optics', note: 'Double-check focal length sign before substituting values.' },
+      ],
+      exam: { title: 'Semester / Board Exam', date: '' },
+    };
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    let appState = loadState();
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let audioCtx = null;
+    let noiseNode = null;
+    let activeSound = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch (err) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toast-box');
-      el.textContent = msg;
-      el.classList.remove('hidden');
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-message');
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
     }
 
-    function detectDeviceLabel() {
-      const ua = navigator.userAgent;
-      if (/Android/i.test(ua)) return 'Android Mobile';
-      if (/iPhone|iPad/i.test(ua)) return 'iOS Device';
-      if (/Windows/i.test(ua)) return 'Windows PC';
-      if (/Mac/i.test(ua)) return 'MacBook / macOS';
-      return 'Web Browser';
-    }
-
-    function getDeviceFingerprint() {
-      let id = localStorage.getItem('slos_device_fp');
+    // =======================================================================
+    // FIREBASE TELEMETRY (NON-BLOCKING)
+    // =======================================================================
+    function getDeviceId() {
+      let id = localStorage.getItem('slos_device_id');
       if (!id) {
-        id = 'dev-' + Math.random().toString(36).slice(2, 11);
-        localStorage.setItem('slos_device_fp', id);
+        id = 'dev_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('slos_device_id', id);
       }
       return id;
     }
 
-    async function pushEventToAdminServer(eventPayload) {
-      const devId = getDeviceFingerprint();
-      const enriched = {
-        ...eventPayload,
-        timestamp: new Date().toISOString(),
-        readableTime: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-        device: detectDeviceLabel(),
-        deviceId: devId
-      };
-
-      const localState = JSON.parse(localStorage.getItem('slos_cloud_mirror_v2') || '{"totalVisits":0,"uniqueDevices":[],"events":[]}');
-      if (enriched.type === 'VISIT') localState.totalVisits = (localState.totalVisits || 0) + 1;
-      if (!localState.uniqueDevices.includes(devId)) localState.uniqueDevices.push(devId);
-      localState.events.unshift(enriched);
-      localState.events = localState.events.slice(0, 250);
-      localStorage.setItem('slos_cloud_mirror_v2', JSON.stringify(localState));
-
+    async function pushFirebaseEvent(type, extra = {}) {
       try {
+        const deviceId = getDeviceId();
+        const payload = {
+          type,
+          name: appState.user?.name || extra.name || '',
+          email: appState.user?.email || extra.email || '',
+          device: navigator.platform || 'Web Browser',
+          readableTime: new Date().toLocaleString(),
+          timestamp: Date.now(),
+        };
         await fetch(`${FIREBASE_DB_URL}/events.json`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(enriched)
+          body: JSON.stringify(payload),
         });
-        await fetch(`${FIREBASE_DB_URL}/devices/${devId}.json`, {
+        await fetch(`${FIREBASE_DB_URL}/devices/${deviceId}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            device: enriched.device,
-            lastSeen: enriched.readableTime,
-            email: enriched.email || ''
-          })
+          body: JSON.stringify({ lastSeen: Date.now(), device: payload.device, email: payload.email }),
         });
       } catch (err) {
-        console.warn('Database sync pending:', err);
+        // Fail silently so UI never blocks
       }
     }
 
-    async function recordGlobalVisitSilently() {
-      try {
-        const sessionKey = 'slos_visit_counted_v2';
-        if (!sessionStorage.getItem(sessionKey)) {
-          sessionStorage.setItem(sessionKey, '1');
-          await pushEventToAdminServer({
-            type: 'VISIT',
-            email: currentUser?.email || '',
-            name: currentUser?.displayName || 'Guest Visitor'
-          });
-        }
-      } catch (_) {}
-    }
-
-    async function refreshAdminAnalytics() {
-      try {
-        const [evRes, devRes] = await Promise.all([
-          fetch(`${FIREBASE_DB_URL}/events.json`),
-          fetch(`${FIREBASE_DB_URL}/devices.json`)
-        ]);
-
-        let events = [];
-        let deviceCount = 0;
-
-        if (evRes.ok) {
-          const evObj = await evRes.json();
-          if (evObj && typeof evObj === 'object') {
-            events = Object.values(evObj).reverse();
-          }
-        }
-        if (devRes.ok) {
-          const devObj = await devRes.json();
-          if (devObj && typeof devObj === 'object') {
-            deviceCount = Object.keys(devObj).length;
-          }
-        }
-
-        if (events.length === 0) {
-          const fallback = JSON.parse(localStorage.getItem('slos_cloud_mirror_v2') || '{"totalVisits":0,"uniqueDevices":[],"events":[]}');
-          events = fallback.events || [];
-          deviceCount = (fallback.uniqueDevices || []).length;
-        }
-
-        document.getElementById('admin-total-visits').textContent = events.length;
-        document.getElementById('admin-unique-users').textContent = deviceCount || 1;
-
-        const emails = new Set(events.filter((e) => e.email && e.email.includes('@')).map((e) => e.email.toLowerCase()));
-        document.getElementById('admin-logged-emails-count').textContent = emails.size;
-
-        const logsEl = document.getElementById('visitor-logs-list');
-        if (events.length === 0) {
-          logsEl.innerHTML = '<div class="text-slate-400">No events recorded yet.</div>';
-        } else {
-          logsEl.innerHTML = events.slice(0, 50).map((ev) => `
-            <div class="p-3.5 rounded-xl bg-obsidian border border-borderDark flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ev.email ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/20 text-emerald-300'}">${escapeHtml(ev.type || 'VISIT')}</span>
-                <span class="font-bold text-white">${escapeHtml(ev.email ? `${ev.name || 'Student'} • ${ev.email}` : 'Anonymous Visitor')}</span>
-                <span class="text-slate-400">(${escapeHtml(ev.device || 'Web')})</span>
-              </div>
-              <span class="font-mono text-slate-400">${escapeHtml(ev.readableTime || ev.timestamp)}</span>
-            </div>
-          `).join('');
-        }
-      } catch (_) {
-        showToast('Unable to reach database right now.');
-      }
-    }
-
-    // ==================== NAVIGATION & AUTH ====================
-    function toggleMobileSidebar() {
-      const sb = document.getElementById('sidebar');
-      sb.classList.toggle('-translate-x-full');
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-      const target = document.getElementById('tab-' + tabId);
-      if (target) target.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-item').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-
-      if (window.innerWidth < 1024) {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-      }
-      if (tabId === 'admin' && isAdminUnlocked) refreshAdminAnalytics();
-    }
-
-    function openAuthModal() {
-      const m = document.getElementById('auth-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+    // =======================================================================
+    // AUTH & VIEW MANAGEMENT
+    // =======================================================================
+    function openAuthModal(mode = 'signin') {
+      const modal = document.getElementById('auth-modal');
+      const title = document.getElementById('auth-modal-title');
+      title.textContent = mode === 'signup' ? 'Create Your Workspace' : 'Sign In — Student Life OS v2.0';
+      if (appState.user?.name) document.getElementById('auth-name-input').value = appState.user.name;
+      if (appState.user?.email) document.getElementById('auth-email-input').value = appState.user.email;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
     function closeAuthModal() {
-      const m = document.getElementById('auth-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      document.getElementById('auth-name-wrap').classList.toggle('hidden', mode !== 'signup');
-      document.getElementById('auth-tab-signin').className = mode === 'signin'
-        ? 'py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold'
-        : 'py-2 rounded-xl text-slate-400 text-xs font-bold';
-      document.getElementById('auth-tab-signup').className = mode === 'signup'
-        ? 'py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold'
-        : 'py-2 rounded-xl text-slate-400 text-xs font-bold';
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name-input').value.trim();
+      const email = document.getElementById('auth-email-input').value.trim();
+      if (!name || !email) return;
+
+      appState.user = { name, email };
+      appState.signedIn = true;
+      saveState();
+      closeAuthModal();
+      syncViews();
+      pushFirebaseEvent('LOGIN', { name, email });
+      showToast(`Welcome, ${name}! Workspace unlocked.`);
     }
 
-    function toggleCreatorPinField() {
-      const checked = document.getElementById('creator-lock-toggle').checked;
-      document.getElementById('creator-pin-wrap').classList.toggle('hidden', !checked);
-    }
-
-    function updateAuthUI() {
-      const signOutBtn = document.getElementById('desktop-signout-btn');
-      const activeBox = document.getElementById('active-session-box');
-      if (!currentUser) {
-        document.getElementById('user-display-name').textContent = 'Guest Student';
-        document.getElementById('user-display-email').textContent = 'Click to Sign In';
-        document.getElementById('user-avatar-badge').textContent = 'G';
-        document.getElementById('desktop-auth-label').textContent = 'Sign In / Sync';
-        document.getElementById('mobile-auth-btn').textContent = 'Sign In';
-        if (signOutBtn) signOutBtn.classList.add('hidden');
-        if (activeBox) activeBox.classList.add('hidden');
-        return;
+    function launchDemoWorkspace() {
+      if (!appState.user?.name) {
+        appState.user = { name: 'Student Guest', email: '' };
       }
-      document.getElementById('user-display-name').textContent = currentUser.displayName || 'Student';
-      document.getElementById('user-display-email').textContent = currentUser.email || '';
-      document.getElementById('user-avatar-badge').textContent = (currentUser.displayName || currentUser.email || 'S')[0].toUpperCase();
-      document.getElementById('desktop-auth-label').textContent = currentUser.displayName || 'Synced';
-      document.getElementById('mobile-auth-btn').textContent = 'Synced';
-      if (signOutBtn) signOutBtn.classList.remove('hidden');
-      if (activeBox) {
-        activeBox.classList.remove('hidden');
-        document.getElementById('active-session-email').textContent = currentUser.email || '';
-      }
+      appState.signedIn = true;
+      saveState();
+      syncViews();
+      pushFirebaseEvent('WORKSPACE_OPEN');
+      showToast('Student Life OS v2.0 workspace opened.');
     }
 
     function signOutUser() {
-      currentUser = null;
-      isAdminUnlocked = false;
-      localStorage.removeItem('slos_user_v2');
-      const adminNav = document.getElementById('admin-nav-btn');
-      if (adminNav) adminNav.classList.add('hidden');
-      updateAuthUI();
-      closeAuthModal();
-      switchTab('dashboard');
-      showToast('👋 Signed out safely!');
+      stopAmbientSound();
+      pauseTimer();
+      appState.signedIn = false;
+      saveState();
+      syncViews();
+      showToast('Signed out safely. Back to landing page.');
     }
 
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
-      const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-      const creatorMode = document.getElementById('creator-lock-toggle').checked;
-      const pin = document.getElementById('creator-secret-pin').value.trim();
-
-      currentUser = { email, displayName: name };
-      localStorage.setItem('slos_user_v2', JSON.stringify(currentUser));
-      updateAuthUI();
-
-      await pushEventToAdminServer({
-        type: authMode === 'signup' ? 'SIGNUP' : 'LOGIN',
-        email,
-        name
-      });
-
-      if (creatorMode) {
-        const savedOwnerEmail = localStorage.getItem('slos_owner_email_lock');
-        const savedOwnerPin = localStorage.getItem('slos_owner_pin_lock');
-        if (!savedOwnerEmail) {
-          if (pin.length < 4) {
-            showToast('Please enter at least a 4-digit Creator PIN.');
-            return;
-          }
-          localStorage.setItem('slos_owner_email_lock', email);
-          localStorage.setItem('slos_owner_pin_lock', pin);
-          isAdminUnlocked = true;
-          document.getElementById('admin-nav-btn').classList.remove('hidden');
-          closeAuthModal();
-          switchTab('admin');
-          showToast('👑 Creator Admin Ownership Locked to ' + email);
-          return;
-        } else if (savedOwnerEmail === email && savedOwnerPin === pin) {
-          isAdminUnlocked = true;
-          document.getElementById('admin-nav-btn').classList.remove('hidden');
-          closeAuthModal();
-          switchTab('admin');
-          showToast('👑 Welcome back, Creator MD Yusuf!');
-          return;
-        } else {
-          showToast('⛔ Access Denied: Creator Admin is locked to the owner.');
-          return;
-        }
-      }
-
-      closeAuthModal();
-      showToast('✅ Signed in as ' + email);
-    }
-
-    // ==================== SITE BLOCKER & .BAT GENERATOR ====================
-    let blockedDomains = JSON.parse(localStorage.getItem('slos_blocked_domains') || '["youtube.com","instagram.com","facebook.com","x.com","reddit.com","netflix.com"]');
-    let selectedLockMins = 30;
-    let lockInterval = null;
-
-    function renderBlockedDomains() {
-      const grid = document.getElementById('blocked-sites-grid');
-      grid.innerHTML = blockedDomains.map((d, idx) => `
-        <div class="px-3 py-2 rounded-xl bg-obsidian border border-borderDark flex items-center justify-between text-xs">
-          <span class="font-mono text-slate-200 truncate">• ${escapeHtml(d)}</span>
-          <button onclick="removeBlockedDomain(${idx})" class="text-slate-500 hover:text-rose-400 font-bold ml-2">✕</button>
-        </div>
-      `).join('');
-    }
-
-    function addBlockedDomain() {
-      const inp = document.getElementById('new-block-domain');
-      const val = inp.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-      if (!val) return;
-      if (!blockedDomains.includes(val)) {
-        blockedDomains.push(val);
-        localStorage.setItem('slos_blocked_domains', JSON.stringify(blockedDomains));
-        renderBlockedDomains();
-      }
-      inp.value = '';
-      showToast('Added ' + val + ' to block list');
-    }
-
-    function removeBlockedDomain(idx) {
-      blockedDomains.splice(idx, 1);
-      localStorage.setItem('slos_blocked_domains', JSON.stringify(blockedDomains));
-      renderBlockedDomains();
-    }
-
-    function selectLockMinutes(mins) {
-      selectedLockMins = mins;
-      const hrs = String(Math.floor(mins / 60)).padStart(2, '0');
-      const rem = String(mins % 60).padStart(2, '0');
-      document.getElementById('blocker-countdown').textContent = `${hrs}:${rem}:00`;
-    }
-
-    function startStrictLock() {
-      if (lockInterval) return;
-      let totalSecs = selectedLockMins * 60;
-      document.getElementById('blocker-lock-badge').textContent = 'LOCKED';
-      document.getElementById('blocker-lock-badge').className = 'text-xs font-mono font-bold text-rose-400';
-      document.getElementById('sidebar-blocker-pill').textContent = 'ON';
-      document.getElementById('sidebar-blocker-pill').className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300';
-      document.getElementById('dash-shield-status').textContent = 'Active 🔒';
-      showToast('🔒 Strict Focus Lock Activated!');
-
-      lockInterval = setInterval(() => {
-        totalSecs--;
-        if (totalSecs <= 0) {
-          clearInterval(lockInterval);
-          lockInterval = null;
-          document.getElementById('blocker-lock-badge').textContent = 'UNLOCKED';
-          document.getElementById('dash-shield-status').textContent = 'Unlocked';
-          showToast('🎉 Focus Lock Session Completed!');
-          return;
-        }
-        const h = String(Math.floor(totalSecs / 3600)).padStart(2, '0');
-        const m = String(Math.floor((totalSecs % 3600) / 60)).padStart(2, '0');
-        const s = String(totalSecs % 60).padStart(2, '0');
-        document.getElementById('blocker-countdown').textContent = `${h}:${m}:${s}`;
-      }, 1000);
-    }
-
-    function downloadWindowsBlockerBat() {
-      const lines = [
-        '@echo off',
-        'echo Blocking distracting sites on Windows via Student Life OS v2.0...',
-        'set HOSTS=%windir%\\System32\\drivers\\etc\\hosts',
-        'echo. >> %HOSTS%',
-        'echo # START_STUDENT_LIFE_OS_BLOCK >> %HOSTS%'
-      ];
-      blockedDomains.forEach((d) => {
-        lines.push(`echo 127.0.0.1 ${d} >> %HOSTS%`);
-        lines.push(`echo 127.0.0.1 www.${d} >> %HOSTS%`);
-      });
-      lines.push('echo # END_STUDENT_LIFE_OS_BLOCK >> %HOSTS%');
-      lines.push('ipconfig /flushdns');
-      lines.push('echo Done! All distracting sites are now blocked across your PC.');
-      lines.push('pause');
-      triggerTextDownload('StudentLifeOS_Block_Sites.bat', lines.join('\r\n'));
-    }
-
-    function downloadWindowsUnblockerBat() {
-      const script = [
-        '@echo off',
-        'powershell -Command "(Get-Content $env:windir\\System32\\drivers\\etc\\hosts) | Where-Object { $_ -notmatch \'127\\.0\\.0\\.1\\s+(www\\.)?(' + blockedDomains.map(d => d.replace(/\./g, '\\.')).join('|') + ')\' -and $_ -notmatch \'STUDENT_LIFE_OS_BLOCK\' } | Set-Content $env:windir\\System32\\drivers\\etc\\hosts"',
-        'ipconfig /flushdns',
-        'echo Sites Unblocked!',
-        'pause'
-      ].join('\r\n');
-      triggerTextDownload('StudentLifeOS_Unblock_Sites.bat', script);
-    }
-
-    function triggerTextDownload(filename, content) {
-      const blob = new Blob([content], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // ==================== POMODORO TIMER & WEB AUDIO SOUNDS ====================
-    let pomoSeconds = 25 * 60;
-    let pomoDefaultSecs = 25 * 60;
-    let pomoTimer = null;
-    let audioCtx = null;
-    let activeSoundNode = null;
-    let activeSoundType = null;
-
-    function setPomodoroMode(mins, btn) {
-      clearInterval(pomoTimer);
-      pomoTimer = null;
-      pomoDefaultSecs = mins * 60;
-      pomoSeconds = pomoDefaultSecs;
-      document.getElementById('pomo-display').textContent = `${String(mins).padStart(2, '0')}:00`;
-      document.getElementById('pomo-start-btn').innerHTML = '<span>▶</span><span>Start Timer</span>';
-      document.querySelectorAll('.pomo-mode-btn').forEach((b) => {
-        b.className = 'pomo-mode-btn px-4 py-2 rounded-xl text-slate-300 font-bold text-xs';
-      });
-      btn.className = 'pomo-mode-btn px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs';
-    }
-
-    function togglePomodoro() {
-      if (pomoTimer) {
-        clearInterval(pomoTimer);
-        pomoTimer = null;
-        document.getElementById('pomo-start-btn').innerHTML = '<span>▶</span><span>Resume</span>';
-        return;
-      }
-      document.getElementById('pomo-start-btn').innerHTML = '<span>⏸</span><span>Pause</span>';
-      pomoTimer = setInterval(() => {
-        pomoSeconds--;
-        if (pomoSeconds <= 0) {
-          clearInterval(pomoTimer);
-          pomoTimer = null;
-          pomoSeconds = pomoDefaultSecs;
-          showToast('🎉 Focus Session Complete! Great work.');
-        }
-        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
-        const s = String(pomoSeconds % 60).padStart(2, '0');
-        document.getElementById('pomo-display').textContent = `${m}:${s}`;
-      }, 1000);
-    }
-
-    function resetPomodoro() {
-      clearInterval(pomoTimer);
-      pomoTimer = null;
-      pomoSeconds = pomoDefaultSecs;
-      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
-      document.getElementById('pomo-display').textContent = `${m}:00`;
-      document.getElementById('pomo-start-btn').innerHTML = '<span>▶</span><span>Start Timer</span>';
-    }
-
-    function toggleStudySound(type) {
-      if (activeSoundNode) {
-        try { activeSoundNode.stop(); activeSoundNode.disconnect(); } catch (_) {}
-        activeSoundNode = null;
-      }
-      ['brown', 'rain', 'hum'].forEach((t) => {
-        document.getElementById('sound-status-' + t).textContent = 'OFF';
-        document.getElementById('sound-status-' + t).className = 'text-xs font-mono font-bold text-slate-500';
-      });
-      if (activeSoundType === type) {
-        activeSoundType = null;
-        return;
-      }
-      activeSoundType = type;
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const gain = audioCtx.createGain();
-      gain.gain.value = 0.08;
-      gain.connect(audioCtx.destination);
-
-      if (type === 'hum') {
-        const osc = audioCtx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.value = 140;
-        osc.connect(gain);
-        osc.start();
-        activeSoundNode = osc;
+    function syncViews() {
+      const landing = document.getElementById('landing-view');
+      const workspace = document.getElementById('workspace-view');
+      if (appState.signedIn) {
+        landing.classList.add('hidden');
+        workspace.classList.remove('hidden');
+        renderAllWorkspace();
       } else {
+        workspace.classList.add('hidden');
+        landing.classList.remove('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.ws-tab').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.ws-nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.className = isActive
+          ? 'ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between bg-indigo-600 text-white'
+          : 'ws-nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between text-slate-300 hover:bg-white/5';
+      });
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('ws-sidebar');
+      sb.classList.toggle('hidden');
+    }
+
+    // =======================================================================
+    // TIMER & WEB AUDIO AMBIENT SOUND
+    // =======================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const formatted = formatTime(timerSeconds);
+      document.getElementById('timer-clock').textContent = formatted;
+      document.getElementById('sidebar-timer-badge').textContent = formatted;
+    }
+
+    function setTimerPreset(mins) {
+      pauseTimer();
+      timerSeconds = mins * 60;
+      updateTimerUI();
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+          appState.focusMinutes += 25;
+          saveState();
+          renderDashboardKPIs();
+          showToast('Focus sprint complete! Great work.');
+        }
+      }, 1000);
+      showToast('Focus timer started.');
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = 25 * 60;
+      updateTimerUI();
+    }
+
+    function toggleAmbientSound(kind) {
+      stopAmbientSound();
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
         const bufferSize = audioCtx.sampleRate * 2;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
-        let lastOut = 0;
+
+        let lastOut = 0.0;
         for (let i = 0; i < bufferSize; i++) {
           const white = Math.random() * 2 - 1;
-          data[i] = type === 'brown' ? (lastOut = (lastOut + 0.02 * white) / 1.02) * 3.5 : white * 0.4;
+          if (kind === 'brown') {
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 2.5;
+          } else {
+            data[i] = white * 0.25;
+          }
         }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-        noise.loop = true;
-        noise.connect(gain);
-        noise.start();
-        activeSoundNode = noise;
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = kind === 'rain' ? 'bandpass' : 'lowpass';
+        filter.frequency.value = kind === 'rain' ? 1100 : 380;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.14;
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        source.start();
+
+        noiseNode = source;
+        activeSound = kind;
+        showToast(`${kind === 'rain' ? 'Soft Rain' : 'Brown Noise'} playing.`);
+      } catch (err) {
+        showToast('Audio could not start in this browser.');
       }
-      document.getElementById('sound-status-' + type).textContent = 'ON';
-      document.getElementById('sound-status-' + type).className = 'text-xs font-mono font-bold text-emerald-400';
     }
 
-    // ==================== SYLLABUS, TASKS, FLASHCARDS, VAULT, EXAMS ====================
-    let syllabusData = JSON.parse(localStorage.getItem('slos_syllabus_v2') || JSON.stringify([
-      { subject: 'Physics', chapters: [
-        { name: 'Electrostatics & Gauss Law', study: true, rev: true, mock: false },
-        { name: 'Current Electricity', study: true, rev: false, mock: false },
-        { name: 'Rotational Dynamics', study: false, rev: false, mock: false }
-      ]},
-      { subject: 'Mathematics', chapters: [
-        { name: 'Limits & Differentiability', study: true, rev: true, mock: true },
-        { name: 'Definite Integration', study: true, rev: false, mock: false },
-        { name: 'Vectors & 3D Geometry', study: false, rev: false, mock: false }
-      ]}
-    ]));
+    function stopAmbientSound() {
+      try {
+        if (noiseNode) {
+          noiseNode.stop();
+          noiseNode.disconnect();
+          noiseNode = null;
+        }
+        if (audioCtx) {
+          audioCtx.close();
+          audioCtx = null;
+        }
+      } catch (err) {
+        // Ignore cleanup errors
+      }
+      activeSound = null;
+    }
+
+    // =======================================================================
+    // SITE BLOCKER, SYLLABUS, TASKS, FLASHCARDS, DOUBTS & EXAM
+    // =======================================================================
+    function addBlockedDomain() {
+      const input = document.getElementById('blocked-domain-input');
+      const domain = input.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!domain) return;
+      if (!appState.blockedDomains.includes(domain)) {
+        appState.blockedDomains.push(domain);
+        saveState();
+        renderBlocker();
+        renderDashboardKPIs();
+        showToast(`Added ${domain} to block list.`);
+      }
+      input.value = '';
+    }
+
+    function removeBlockedDomain(domain) {
+      appState.blockedDomains = appState.blockedDomains.filter((d) => d !== domain);
+      saveState();
+      renderBlocker();
+      renderDashboardKPIs();
+    }
+
+    function renderBlocker() {
+      const list = document.getElementById('blocked-domains-list');
+      const output = document.getElementById('hosts-output');
+      document.getElementById('sidebar-blocked-count').textContent = String(appState.blockedDomains.length);
+
+      list.innerHTML = appState.blockedDomains.map((d) => `
+        <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs">
+          <span class="font-mono font-bold text-rose-300">${d}</span>
+          <button onclick="removeBlockedDomain('${d}')" class="text-slate-400 hover:text-rose-400 font-bold">Remove</button>
+        </div>
+      `).join('');
+
+      output.value = appState.blockedDomains
+        .map((d) => `127.0.0.1 ${d}\n127.0.0.1 www.${d}`)
+        .join('\n');
+    }
+
+    function copyHostsRules() {
+      const textarea = document.getElementById('hosts-output');
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Hosts rules copied to clipboard.');
+      } catch (err) {
+        showToast('Select and copy rules manually.');
+      }
+    }
+
+    function addSyllabusItem() {
+      const subj = document.getElementById('syllabus-subject-input').value.trim() || 'General';
+      const chap = document.getElementById('syllabus-chapter-input').value.trim();
+      if (!chap) return;
+      appState.syllabus.push({ id: 's_' + Date.now(), subject: subj, chapter: chap, done: false });
+      document.getElementById('syllabus-chapter-input').value = '';
+      saveState();
+      renderSyllabus();
+      renderDashboardKPIs();
+    }
+
+    function toggleSyllabusItem(id) {
+      const item = appState.syllabus.find((s) => s.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderSyllabus();
+        renderDashboardKPIs();
+      }
+    }
 
     function renderSyllabus() {
-      const grid = document.getElementById('syllabus-subjects-grid');
-      let totalChecks = 0, doneChecks = 0;
-      grid.innerHTML = syllabusData.map((sub, sIdx) => {
-        sub.chapters.forEach((c) => {
-          totalChecks += 3;
-          if (c.study) doneChecks++;
-          if (c.rev) doneChecks++;
-          if (c.mock) doneChecks++;
-        });
-        return `
-          <div class="glass-card rounded-3xl p-6 space-y-4">
-            <h3 class="text-lg font-extrabold text-white">${escapeHtml(sub.subject)}</h3>
-            <div class="space-y-2.5">
-              ${sub.chapters.map((ch, cIdx) => `
-                <div class="p-3 rounded-xl bg-obsidian border border-borderDark flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span class="font-bold text-slate-200">${escapeHtml(ch.name)}</span>
-                  <div class="flex items-center gap-3">
-                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" ${ch.study ? 'checked' : ''} onchange="toggleSylCheck(${sIdx},${cIdx},'study')" class="accent-indigo-500"><span>Study</span></label>
-                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" ${ch.rev ? 'checked' : ''} onchange="toggleSylCheck(${sIdx},${cIdx},'rev')" class="accent-amber-500"><span>Rev 1</span></label>
-                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" ${ch.mock ? 'checked' : ''} onchange="toggleSylCheck(${sIdx},${cIdx},'mock')" class="accent-emerald-500"><span>Mock</span></label>
-                  </div>
-                </div>
-              `).join('')}
+      const container = document.getElementById('syllabus-list');
+      const total = appState.syllabus.length;
+      const doneCount = appState.syllabus.filter((s) => s.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('syllabus-summary-pill').textContent = `${doneCount} / ${total} Done (${pct}%)`;
+      document.getElementById('sidebar-syllabus-pct').textContent = `${pct}%`;
+
+      container.innerHTML = appState.syllabus.map((s) => `
+        <label class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian border border-borderDark cursor-pointer hover:border-indigo-500/40">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSyllabusItem('${s.id}')" class="w-4 h-4 accent-indigo-500 rounded" />
+            <div>
+              <span class="text-[11px] font-mono font-bold text-indigo-300 mr-2">[${s.subject}]</span>
+              <span class="text-xs sm:text-sm font-semibold ${s.done ? 'line-through text-slate-500' : 'text-white'}">${s.chapter}</span>
             </div>
           </div>
-        `;
-      }).join('');
-      const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
-      document.getElementById('overall-syllabus-pct').textContent = pct + '%';
-      document.getElementById('overall-syllabus-bar').style.width = pct + '%';
-      document.getElementById('dash-syllabus-pct').textContent = pct + '%';
+          <span class="text-[11px] font-bold ${s.done ? 'text-emerald-400' : 'text-slate-400'}">${s.done ? 'Done' : 'Pending'}</span>
+        </label>
+      `).join('');
     }
 
-    function toggleSylCheck(sIdx, cIdx, key) {
-      syllabusData[sIdx].chapters[cIdx][key] = !syllabusData[sIdx].chapters[cIdx][key];
-      localStorage.setItem('slos_syllabus_v2', JSON.stringify(syllabusData));
-      renderSyllabus();
+    function addTask() {
+      const input = document.getElementById('task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.tasks.unshift({ id: 't_' + Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      renderTasks();
+      renderDashboardKPIs();
     }
 
-    let dailyTasks = JSON.parse(localStorage.getItem('slos_tasks_v2') || JSON.stringify([
-      { text: 'Complete 25 Electrostatics PYQs without distraction', subject: 'Physics', done: false },
-      { text: 'Revise Integration standard formulas', subject: 'Mathematics', done: true },
-      { text: 'Read NCERT Organic Chemistry named reactions', subject: 'Chemistry', done: false }
-    ]));
+    function toggleTask(id) {
+      const t = appState.tasks.find((item) => item.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        renderTasks();
+        renderDashboardKPIs();
+      }
+    }
 
     function renderTasks() {
-      const list = document.getElementById('daily-tasks-list');
-      list.innerHTML = dailyTasks.map((t, idx) => `
-        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
-          <label class="flex items-center gap-3 cursor-pointer flex-1">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${idx})" class="w-4 h-4 accent-indigo-500">
-            <div>
-              <div class="text-sm font-bold ${t.done ? 'line-through text-slate-500' : 'text-white'}">${escapeHtml(t.text)}</div>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold">${escapeHtml(t.subject)}</span>
-            </div>
-          </label>
-          <button onclick="deleteTask(${idx})" class="text-slate-500 hover:text-rose-400 text-xs font-bold">Delete</button>
-        </div>
-      `).join('');
-      const doneCount = dailyTasks.filter((t) => t.done).length;
-      document.getElementById('dash-tasks-done').textContent = `${doneCount} / ${dailyTasks.length}`;
-    }
+      const list = document.getElementById('tasks-list');
+      const pending = appState.tasks.filter((t) => !t.done).length;
+      document.getElementById('sidebar-tasks-count').textContent = String(pending);
 
-    function addDailyTask() {
-      const inp = document.getElementById('new-task-input');
-      const sub = document.getElementById('new-task-subject').value;
-      if (!inp.value.trim()) return;
-      dailyTasks.unshift({ text: inp.value.trim(), subject: sub, done: false });
-      localStorage.setItem('slos_tasks_v2', JSON.stringify(dailyTasks));
-      inp.value = '';
-      renderTasks();
-    }
-
-    function toggleTask(idx) {
-      dailyTasks[idx].done = !dailyTasks[idx].done;
-      localStorage.setItem('slos_tasks_v2', JSON.stringify(dailyTasks));
-      renderTasks();
-    }
-
-    function deleteTask(idx) {
-      dailyTasks.splice(idx, 1);
-      localStorage.setItem('slos_tasks_v2', JSON.stringify(dailyTasks));
-      renderTasks();
-    }
-
-    const flashcardsData = [
-      { tag: 'Physics', front: "Gauss's Law in Electrostatics", back: '∮ E · dA = Q_enclosed / ε₀' },
-      { tag: 'Mathematics', front: 'Integration by Parts Rule', back: '∫ u dv = uv − ∫ v du (ILATE order)' },
-      { tag: 'Chemistry', front: 'Gibbs Free Energy Spontaneity', back: 'ΔG = ΔH − TΔS (Spontaneous when ΔG < 0)' }
-    ];
-    let currentCardIdx = 0;
-
-    function renderFlashcard() {
-      const c = flashcardsData[currentCardIdx];
-      document.getElementById('flashcard-inner').classList.remove('is-flipped');
-      document.getElementById('flashcard-counter').textContent = `Card ${currentCardIdx + 1} of ${flashcardsData.length}`;
-      document.getElementById('flashcard-tag').textContent = c.tag;
-      document.getElementById('flashcard-front').textContent = c.front;
-      document.getElementById('flashcard-back').textContent = c.back;
-    }
-
-    function flipFlashcard() {
-      document.getElementById('flashcard-inner').classList.toggle('is-flipped');
-    }
-
-    function nextFlashcard() {
-      currentCardIdx = (currentCardIdx + 1) % flashcardsData.length;
-      renderFlashcard();
-    }
-
-    function prevFlashcard() {
-      currentCardIdx = (currentCardIdx - 1 + flashcardsData.length) % flashcardsData.length;
-      renderFlashcard();
-    }
-
-    let doubtNotes = JSON.parse(localStorage.getItem('slos_doubts_v2') || JSON.stringify([
-      { subject: 'Physics', topic: 'Rotational Motion', question: 'Forgot to add mR² when shifting axis from Center of Mass to tangent.', fix: 'Always apply Parallel Axis Theorem: I = I_cm + M·d²' }
-    ]));
-
-    function renderVault() {
-      const list = document.getElementById('doubt-vault-list');
-      list.innerHTML = doubtNotes.map((n, idx) => `
-        <div class="glass-card rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300">${escapeHtml(n.subject)} • ${escapeHtml(n.topic)}</span>
-            <button onclick="deleteDoubt(${idx})" class="text-slate-500 hover:text-rose-400 text-xs">✕</button>
+      list.innerHTML = appState.tasks.map((t) => `
+        <label class="flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian border border-borderDark cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-emerald-500 rounded" />
+            <span class="text-xs sm:text-sm font-medium ${t.done ? 'line-through text-slate-500' : 'text-white'}">${t.text}</span>
           </div>
-          <div class="text-sm font-bold text-white">${escapeHtml(n.question)}</div>
-          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-300">Key Fix: ${escapeHtml(n.fix)}</div>
+        </label>
+      `).join('');
+    }
+
+    function addFlashcard() {
+      const front = document.getElementById('fc-front-input').value.trim();
+      const back = document.getElementById('fc-back-input').value.trim();
+      if (!front || !back) return;
+      appState.flashcards.unshift({ id: 'f_' + Date.now(), front, back, flipped: false });
+      document.getElementById('fc-front-input').value = '';
+      document.getElementById('fc-back-input').value = '';
+      saveState();
+      renderFlashcards();
+    }
+
+    function flipFlashcard(id) {
+      const card = appState.flashcards.find((c) => c.id === id);
+      if (card) {
+        card.flipped = !card.flipped;
+        saveState();
+        renderFlashcards();
+      }
+    }
+
+    function renderFlashcards() {
+      const list = document.getElementById('flashcards-list');
+      list.innerHTML = appState.flashcards.map((c) => `
+        <div onclick="flipFlashcard('${c.id}')" class="p-4 rounded-2xl bg-obsidian border border-indigo-500/30 cursor-pointer hover:border-indigo-400 transition">
+          <div class="text-[10px] font-mono uppercase font-bold text-indigo-300 mb-1">
+            ${c.flipped ? 'Answer (Tap to flip)' : 'Question (Tap to reveal)'}
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-white">
+            ${c.flipped ? c.back : c.front}
+          </div>
         </div>
       `).join('');
     }
 
-    function addDoubtNote() {
-      const subject = document.getElementById('doubt-subject').value.trim() || 'General';
-      const topic = document.getElementById('doubt-topic').value.trim() || 'Key Concept';
-      const question = document.getElementById('doubt-question').value.trim();
-      const fix = document.getElementById('doubt-fix').value.trim();
-      if (!question || !fix) return showToast('Please enter both mistake and solution.');
-      doubtNotes.unshift({ subject, topic, question, fix });
-      localStorage.setItem('slos_doubts_v2', JSON.stringify(doubtNotes));
-      document.getElementById('doubt-question').value = '';
-      document.getElementById('doubt-fix').value = '';
-      renderVault();
-      showToast('💾 Saved to Doubt Vault!');
+    function addDoubt() {
+      const title = document.getElementById('doubt-title-input').value.trim();
+      const note = document.getElementById('doubt-notes-input').value.trim();
+      if (!title && !note) return;
+      appState.doubts.unshift({ id: 'd_' + Date.now(), title: title || 'Study Note', note });
+      document.getElementById('doubt-title-input').value = '';
+      document.getElementById('doubt-notes-input').value = '';
+      saveState();
+      renderDoubts();
     }
 
-    function deleteDoubt(idx) {
-      doubtNotes.splice(idx, 1);
-      localStorage.setItem('slos_doubts_v2', JSON.stringify(doubtNotes));
-      renderVault();
+    function renderDoubts() {
+      const list = document.getElementById('doubts-list');
+      list.innerHTML = appState.doubts.map((d) => `
+        <div class="p-4 rounded-2xl bg-obsidian border border-borderDark space-y-1">
+          <div class="text-xs font-extrabold text-amber-300">${d.title}</div>
+          <div class="text-xs text-slate-300 leading-relaxed">${d.note}</div>
+        </div>
+      `).join('');
     }
 
-    let examTargets = JSON.parse(localStorage.getItem('slos_exams_v2') || JSON.stringify([
-      { title: 'Final Board / Semester Exam', date: '2027-02-15' }
-    ]));
-
-    function renderExams() {
-      const grid = document.getElementById('exams-list-grid');
-      grid.innerHTML = examTargets.map((ex, idx) => {
-        const diff = Math.max(0, Math.ceil((new Date(ex.date) - new Date()) / (1000 * 60 * 60 * 24)));
-        return `
-          <div class="glass-card rounded-2xl p-5 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-indigo-400">${escapeHtml(ex.date)}</span>
-              <button onclick="deleteExam(${idx})" class="text-slate-500 hover:text-rose-400 text-xs">✕</button>
-            </div>
-            <div class="text-base font-extrabold text-white">${escapeHtml(ex.title)}</div>
-            <div class="text-2xl font-mono font-extrabold text-amber-400">${diff} Days Left</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addExamTarget() {
-      const title = document.getElementById('exam-title-input').value.trim();
+    function saveExamTarget() {
+      const title = document.getElementById('exam-title-input').value.trim() || 'Target Exam';
       const date = document.getElementById('exam-date-input').value;
-      if (!title || !date) return;
-      examTargets.push({ title, date });
-      localStorage.setItem('slos_exams_v2', JSON.stringify(examTargets));
-      renderExams();
+      appState.exam = { title, date };
+      saveState();
+      renderExamCountdown();
+      showToast('Exam countdown updated.');
     }
 
-    function deleteExam(idx) {
-      examTargets.splice(idx, 1);
-      localStorage.setItem('slos_exams_v2', JSON.stringify(examTargets));
-      renderExams();
+    function renderExamCountdown() {
+      const display = document.getElementById('exam-countdown-display');
+      const titleInput = document.getElementById('exam-title-input');
+      const dateInput = document.getElementById('exam-date-input');
+
+      if (appState.exam?.title) titleInput.value = appState.exam.title;
+      if (appState.exam?.date) dateInput.value = appState.exam.date;
+
+      if (!appState.exam?.date) {
+        display.textContent = 'Set a target exam date';
+        return;
+      }
+
+      const targetTime = new Date(appState.exam.date + 'T00:00:00').getTime();
+      const diffDays = Math.ceil((targetTime - Date.now()) / (1000 * 60 * 60 * 24));
+      if (diffDays > 0) {
+        display.textContent = `${diffDays} days left for ${appState.exam.title}`;
+      } else if (diffDays === 0) {
+        display.textContent = `${appState.exam.title} is TODAY!`;
+      } else {
+        display.textContent = `${appState.exam.title} date passed`;
+      }
     }
 
-    function updateClock() {
-      const el = document.getElementById('live-clock-badge');
-      if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    function renderDashboardKPIs() {
+      const userName = appState.user?.name || 'Student';
+      const userEmail = appState.user?.email ? ` • ${appState.user.email}` : '';
+      document.getElementById('dash-greeting').textContent = `Welcome back, ${userName}`;
+      document.getElementById('ws-user-badge').textContent = `${userName}${userEmail}`;
+
+      const total = appState.syllabus.length;
+      const doneCount = appState.syllabus.filter((s) => s.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      const pendingTasks = appState.tasks.filter((t) => !t.done).length;
+
+      document.getElementById('kpi-focus-mins').textContent = `${appState.focusMinutes}m`;
+      document.getElementById('kpi-syllabus-pct').textContent = `${pct}%`;
+      document.getElementById('kpi-pending-tasks').textContent = String(pendingTasks);
+      document.getElementById('kpi-blocked-sites').textContent = String(appState.blockedDomains.length);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      updateAuthUI();
-      renderBlockedDomains();
+    function renderAllWorkspace() {
+      renderDashboardKPIs();
+      updateTimerUI();
+      renderBlocker();
       renderSyllabus();
       renderTasks();
-      renderFlashcard();
-      renderVault();
-      renderExams();
-      updateClock();
-      setInterval(updateClock, 15000);
-      recordGlobalVisitSilently();
+      renderFlashcards();
+      renderDoubts();
+      renderExamCountdown();
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      syncViews();
+      pushFirebaseEvent('PAGE_VISIT');
     });
   </script>
 </body>
